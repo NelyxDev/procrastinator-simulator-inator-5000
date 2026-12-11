@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procrastination Engine</title>
+<meta name="theme-color" content="#ff3c78">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>⚙️ PROCRASTINATION ENGINE</h1>
+  <p class="sub" id="status">Idle. Your excuses are safe. For now.</p>
+
+  <section class="box">
+    <h2>Nagging</h2>
+    <label>Language
+      <select id="lang"><option value="pt">Português</option><option value="en">English</option></select></label>
+    <label>Personality
+      <select id="personality">
+        <option value="random">🎲 Random</option><option value="baka">😭 Baka Mode</option>
+        <option value="tsundere">😤 Tsundere Mode</option><option value="corporate">💼 Corporate Mode</option>
+        <option value="unhinged">🦖 Unhinged Mode</option></select></label>
+    <label>Every
+      <span class="inline"><input type="number" id="ivVal" min="1" step="1" value="15">
+      <select id="ivUnit"><option value="1">seconds</option><option value="60">minutes</option><option value="3600">hours</option></select></span></label>
+    <label>Session timer (min, 0 = forever)
+      <input type="number" id="session" min="0" step="1" value="0"></label>
+    <label class="check"><input type="checkbox" id="stack"> Stack notifications (don't replace the previous one)</label>
+    <div class="row"><button id="toggle" class="big">▶ START</button><button id="test">🔔 Test notification</button></div>
+    <p class="small" id="next"></p>
+  </section>
+
+  <section class="box">
+    <h2>Notification permission</h2>
+    <p id="perm"></p>
+    <button id="askPerm">Allow notifications</button>
+    <p class="small" id="permHelp"></p>
+  </section>
+
+  <section class="box">
+    <h2>Sound</h2>
+    <label class="check"><input type="checkbox" id="soundOn"> Sound effects enabled</label>
+    <label class="check"><input type="checkbox" id="mute"> Mute</label>
+    <label>Notification sound <select id="notifySound"></select></label>
+    <label>Dismiss sound <select id="dismissSound"></select></label>
+    <label>Volume <input type="range" id="volume" min="0" max="100"></label>
+    <button id="testSound">🔊 Test sound</button>
+  </section>
+
+  <section class="box">
+    <h2>Recent nags</h2>
+    <ul id="history"></ul>
+    <button id="clearHist">Clear</button>
+  </section>
+
+  <section class="box">
+    <h2>Install</h2>
+    <button id="install" hidden>📲 Install app</button>
+    <p class="small" id="installHelp"></p>
+    <p class="small">Honest note: browsers can't run an unlimited background timer. Notifications are reliable while the app/tab is open (or alive in the background); true background nagging while fully closed needs a push server, which this app deliberately does not have.</p>
+  </section>
+</main>
+<div id="update" hidden>New version available <button id="reload">Update</button></div>
+<script src="messages.js"></script>
+<script src="messages-more.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

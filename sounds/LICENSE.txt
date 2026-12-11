@@ -1,0 +1,4 @@
+notify.wav, click.wav, dismiss.wav: synthesized from scratch (tools/gen_assets.py), CC0.
+sounds/mp3/*: third-party clips (memes, games, apps) supplied by the project owner for PERSONAL use.
+They are NOT licensed for redistribution. If you publish this repo/site publicly you are redistributing them;
+keep the repo private, or delete sounds/mp3 and the references before making it public.
